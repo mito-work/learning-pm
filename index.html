@@ -1,151 +1,311 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <h1>PM教材</h1>
-    <h2>統合／契約管理（PM単独）</h2>
-    <h3>立ち上げ</h3>
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/chogaisan_taikyaku_keiyaku_keitai_dashin_contents.html">超概算：【対客】契約形態打診</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/chogaisan_taikyaku_keiyaku_keitai_dashin_test.html">超概算：【対客】契約形態打診_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/chogaisan_taikyaku_mitsumori_sakusei_contents.html">超概算：【対客】見積作成</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/chogaisan_taikyaku_mitsumori_sakusei_test.html">超概算：【対客】見積作成_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_keiyaku_keitai_kakutei_contents.html">正式見積：【対客】契約形態確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_keiyaku_keitai_kakutei_test.html">正式見積：【対客】契約形態確定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_irai_contents.html">正式見積：【内部】PLや有識者への機能見積依頼</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_irai_test.html">正式見積：【内部】PLや有識者への機能見積依頼_確認テスト</a><br />
-    <!-- 2/17 -->
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_taikyaku_kinou_mitsumori_sougou_test_ukeire_test_shien_kanri_kousuu_buffer_tsuika_contents.html">正式見積：【対客】機能見積に総合テスト／受入テスト支援／管理工数／バッファ追加</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_taikyaku_kinou_mitsumori_sougou_test_ukeire_test_shien_kanri_kousuu_buffer_tsuika_test.html">正式見積：【対客】機能見積に総合テスト／受入テスト支援／管理工数／バッファ追加_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_taikyaku_mitsumori_kara_no_scope_schedule_kousuu_kingaku_chousei_contents.html">正式見積：【対客】見積からのスコープ／スケジュール／工数／金額調整</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_taikyaku_mitsumori_kara_no_scope_schedule_kousuu_kingaku_chousei_test.html">正式見積：【対客】見積からのスコープ／スケジュール／工数／金額調整_確認テスト</a><br />
-    <h3>計画</h3>
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/keikaku/pj_keikaku_sakusei_kadai_kanri_keikaku_contents.html">【PJ計画作成】課題管理計画</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/keikaku/pj_keikaku_sakusei_kadai_kanri_keikaku_test.html">【PJ計画作成】課題管理計画_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/keikaku/document_keishiki_sakusei_tool_kakutei_contents.html">ドキュメント形式／作成ツール確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/keikaku/document_keishiki_sakusei_tool_kakutei_test.html">ドキュメント形式／作成ツール確定_確認テスト</a><br />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM教材 進捗管理</title>
+  <style>
+    body { font-family: sans-serif; font-size: 13px; margin: 20px; color: #222; }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    .summary { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .summary-box { padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+    .s-done  { background: #d4edda; color: #155724; }
+    .s-plan  { background: #fff3cd; color: #856404; }
+    .s-none  { background: #e9ecef; color: #495057; }
+    table { border-collapse: collapse; width: 100%; }
+    th { background: #343a40; color: #fff; padding: 6px 10px; text-align: left; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+    td { padding: 5px 10px; border-bottom: 1px solid #dee2e6; vertical-align: middle; }
+    tr:hover td { background: #f5f5f5; }
+    .area-tougou-pm { background: #f0f4ff; }
+    .area-tougou-pl { background: #f5f0ff; }
+    .area-scope     { background: #f0fff4; }
+    .area-schedule  { background: #fff9f0; }
+    .area-cost      { background: #fff0f0; }
+    .area-quality   { background: #f0ffff; }
+    .area-risk      { background: #fffaf0; }
+    .area-org       { background: #f8f0ff; }
+    .area-procure   { background: #f0f8ff; }
+    .area-comm      { background: #fff0f8; }
+    .area-stake     { background: #f4fff0; }
+    .badge-done { display:inline-block; background:#28a745; color:#fff; border-radius:4px; padding:2px 7px; font-size:11px; white-space:nowrap; }
+    .badge-plan { display:inline-block; background:#fd7e14; color:#fff; border-radius:4px; padding:2px 7px; font-size:11px; white-space:nowrap; }
+    .badge-none { display:inline-block; background:#adb5bd; color:#fff; border-radius:4px; padding:2px 7px; font-size:11px; white-space:nowrap; }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .date { white-space: nowrap; font-size: 12px; color: #555; }
+  </style>
+</head>
+<body>
+<h1>PM教材 進捗管理</h1>
+<div class="summary">
+  <div class="summary-box s-done">✅ 作成済み：57件</div>
+  <div class="summary-box s-plan">📝 作成予定：33件</div>
+  <div class="summary-box s-none">— 未定：95件</div>
+</div>
 
-    <h3>実行・監視・コントロール</h3>
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/jikko-kanshi-kontororu/teikiteki_na_kadai_koshin_kokyaku_tono_kadai_kyoyu_minaoshi_contents.html">定期的な課題更新／顧客との課題共有／見直し</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/jikko-kanshi-kontororu/teikiteki_na_kadai_koshin_kokyaku_tono_kadai_kyoyu_minaoshi_test.html">定期的な課題更新／顧客との課題共有／見直し_確認テスト</a><br />
-    <h3>終結</h3>
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/keiyaku_naiyo_no_closing_contents.html">契約内容（納品手続き、検収手続き、請求）のクロージング</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/keiyaku_naiyo_no_closing_test.html">契約内容（納品手続き、検収手続き、請求）のクロージング_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/keizoku_anken_no_kakunin_contents.html">継続案件の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/keizoku_anken_no_kakunin_test.html">継続案件の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/hoshu_kaishi_no_kakunin_keiyaku_contents.html">保守開始の確認／契約</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/hoshu_kaishi_no_kakunin_keiyaku_test.html">保守開始の確認／契約_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/kimitsu_jouhou_no_haki_contents.html">機密情報の破棄</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/kimitsu_jouhou_no_haki_test.html">機密情報の破棄_確認テスト</a><br />
-    <h2>統合／契約管理（PM・PL共有）</h2>
-    <h3>計画</h3>
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/naibu_pj_rule_sakutei_contents.html">【内部】PJルール策定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/naibu_pj_rule_sakutei_test.html">【内部】PJルール策定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tosho_no_yoken_teigi_shien_hoshin_hoshiki_no_kakutei_contents.html">当初の要件定義支援方針／方式の確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tosho_no_yoken_teigi_shien_hoshin_hoshiki_no_kakutei_test.html">当初の要件定義支援方針／方式の確定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_kihon_sekkei_houshin_houshiki_no_kakutei_contents.html">当初の基本設計方針／方式の確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_kihon_sekkei_houshin_houshiki_no_kakutei_test.html">当初の基本設計方針／方式の確定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_shousai_sekkei_jissou_tantai_test_houshin_houshiki_no_kakutei_contents.html">当初の詳細設計／実装／単体テスト方針／方式の確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_shousai_sekkei_jissou_tantai_test_houshin_houshiki_no_kakutei_test.html">当初の詳細設計／実装／単体テスト方針／方式の確定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_ketsugo_test_hoshin_hoshiki_no_kakutei_contents.html">当初の結合テスト方針／方式の確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_ketsugo_test_hoshin_hoshiki_no_kakutei_test.html">当初の結合テスト方針／方式の確定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_sogo_test_hoshin_hoshiki_no_kakutei_contents.html">当初の総合テスト方針／方式の確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_sogo_test_hoshin_hoshiki_no_kakutei_test.html">当初の総合テスト方針／方式の確定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_release_hoshin_hoshiki_no_kakutei_contents.html">当初のリリース方針／方式の確定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_release_hoshin_hoshiki_no_kakutei_test.html">当初のリリース方針／方式の確定_確認テスト</a><br />
+<table>
+<thead>
+<tr>
+  <th>知識エリア</th>
+  <th>カテゴリー</th>
+  <th>スキル名</th>
+  <th>ステータス</th>
+  <th>最終更新日</th>
+</tr>
+</thead>
+<tbody>
 
-    <h3>実行・監視・コントロール</h3>
+<!-- ===== 統合／契約管理（PM単独） ===== -->
+<tr class="area-tougou-pm"><td>統合／契約管理<br>（PM単独）</td><td>立ち上げ</td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/chogaisan_taikyaku_keiyaku_keitai_dashin_contents.html">超概算：【対客】契約形態打診</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-03-09</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/chogaisan_taikyaku_mitsumori_sakusei_contents.html">超概算：【対客】見積作成</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-07-21</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_keiyaku_keitai_kakutei_contents.html">正式見積：【対客】契約形態確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_irai_contents.html">正式見積：【内部】PLや有識者への機能見積依頼（設計、実装、単体テスト、結合テスト）</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_taikyaku_kinou_mitsumori_sougou_test_ukeire_test_shien_kanri_kousuu_buffer_tsuika_contents.html">正式見積：【対客】機能見積に総合テスト／受入テスト支援／リリース／管理工数／バッファ追加</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/seishiki_mitsumori_taikyaku_mitsumori_kara_no_scope_schedule_kousuu_kingaku_chousei_contents.html">正式見積：【対客】見積からのスコープ／スケジュール／工数／金額調整</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
 
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/yoken_teigi_shien_hoshin_hoshiki_no_kanri_contents.html">要件定義支援方針／方式の管理</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/yoken_teigi_shien_hoshin_hoshiki_no_kanri_test.html">要件定義支援方針／方式の管理_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/kihon_sekkei_hoshin_hoshiki_no_kanri_contents.html">基本設計方針／方式の管理</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/kihon_sekkei_hoshin_hoshiki_no_kanri_test.html">基本設計方針／方式の管理_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/shosai_sekkei_jissou_tantai_test_hoshin_hoshiki_no_kanri_contents.html">詳細設計／実装／単体テスト方針／方式の管理</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/shosai_sekkei_jissou_tantai_test_hoshin_hoshiki_no_kanri_test.html">詳細設計／実装／単体テスト方針／方式の管理_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/ketsugo_test_hoshin_hoshiki_no_kanri_contents.html">結合テスト方針／方式の管理</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/ketsugo_test_hoshin_hoshiki_no_kanri_test.html">結合テスト方針／方式の管理_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/sogo_test_hoshin_hoshiki_no_kanri_contents.html">総合テスト方針／方式の管理</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/sogo_test_hoshin_hoshiki_no_kanri_test.html">総合テスト方針／方式の管理_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/release_hoshin_hoshiki_no_kanri_contents.html">リリース方針／方式の管理</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/release_hoshin_hoshiki_no_kanri_test.html">リリース方針／方式の管理_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/pj_gote_chosei_bappon_kaizen_contents.html">PJ進行が後手に回ってもプレッシャーに負けず調整／抜本改善を行う</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/pj_gote_chosei_bappon_kaizen_test.html">PJ進行が後手に回ってもプレッシャーに負けず調整／抜本改善を行う_確認テスト</a><br />
+<tr class="area-tougou-pm"><td></td><td>計画</td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/keikaku/pj_keikaku_sakusei_kadai_kanri_keikaku_contents.html">【PJ計画作成】課題管理計画</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-17</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/keikaku/document_keishiki_sakusei_tool_kakutei_contents.html">ドキュメント形式／作成ツール確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
 
-    <h2>スコープ管理</h2>
-    <h3>立ち上げ</h3>
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/chogaisan-taikyaku_yokyu_yoken_teigi_yohi_kakunin_contents.html">超概算:【対客】要求定義／要件定義の要否の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/chogaisan-taikyaku_yokyu_yoken_teigi_yohi_kakunin_test.html">超概算:【対客】要求定義／要件定義の要否の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_yarubeki_koto_in_scope_to_moscow_kakunin_contents.html">超概算：【対客】やるべきこと（In Scope）とMoSCoWの確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_yarubeki_koto_in_scope_to_moscow_kakunin_test.html">超概算：【対客】やるべきこと（In Scope）とMoSCoWの確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_yaranai_koto_out_of_scope_no_kakunin_contents.html">超概算：【対客】やらないこと（Out of Scope）の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_yaranai_koto_out_of_scope_no_kakunin_test.html">超概算：【対客】やらないこと（Out of Scope）の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_gamen_chohyo_csv_komoku_to_no_hendo_yoin_no_kibo_kakunin_contents.html">超概算：【対客】画面／帳票／CSV項目等の変動要因の規模確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_gamen_chohyo_csv_komoku_to_no_hendo_yoin_no_kibo_kakunin_test.html">超概算：【対客】画面／帳票／CSV項目等の変動要因の規模確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/cho_gaisan_taikyaku_gaibu_renkei_kino_setsuzokusaki_no_kakunin_contents.html">超概算：【対客】外部連携機能／接続先の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/cho_gaisan_taikyaku_gaibu_renkei_kino_setsuzokusaki_no_kakunin_test.html">超概算：【対客】外部連携機能／接続先の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_setsuzoku_kiki_taisho_device_browser_to_no_kakunin_contents.html">超概算：【対客】接続機器（対象デバイス／ブラウザ等）の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_setsuzoku_kiki_taisho_device_browser_to_no_kakunin_test.html">超概算：【対客】接続機器（対象デバイス／ブラウザ等）の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_juyo_yosoku_to_hi_kino_no_kitaichi_kakunin_contents.html">超概算：【対客】需要予測と非機能の期待値確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_juyo_yosoku_to_hi_kino_no_kitaichi_kakunin_test.html">超概算：【対客】需要予測と非機能の期待値確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_data_iko_shoki_data_sakusei_kurenjingu_yohi_no_kakunin_contents.html">超概算：【対客】データ移行／初期データ作成／クレンジング要否の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_data_iko_shoki_data_sakusei_kurenjingu_yohi_no_kakunin_test.html">超概算：【対客】データ移行／初期データ作成／クレンジング要否の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_sogo_test_shinario_test_no_jisshi_yohi_buntan_no_kakunin_contents.html">超概算：【対客】総合テスト（シナリオテスト）の実施要否／分担の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_sogo_test_shinario_test_no_jisshi_yohi_buntan_no_kakunin_test.html">超概算：【対客】総合テスト（シナリオテスト）の実施要否／分担の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_kokyakugawa_ukeirete_test_no_jisshi_image_no_kakunin_contents.html">超概算：【対客】顧客側受入テストの実施イメージの確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_kokyakugawa_ukeirete_test_no_jisshi_image_no_kakunin_test.html">超概算：【対客】顧客側受入テストの実施イメージの確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_member_kyoiku_release_donyu_shien_no_yohi_no_kakunin_contents.html">超概算：【対客】メンバー教育／リリース・導入支援の要否の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_member_kyoiku_release_donyu_shien_no_yohi_no_kakunin_test.html">超概算：【対客】メンバー教育／リリース・導入支援の要否の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_kitai_suru_seikabutsu_kenshu_joken_no_kakunin_contents.html">超概算：【対客】期待する成果物／検収条件の確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_kitai_suru_seikabutsu_kenshu_joken_no_kakunin_test.html">超概算：【対客】期待する成果物／検収条件の確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_unyo_hoshu_image_no_kakunin_contents.html">超概算：【対客】運用・保守イメージの確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_unyo_hoshu_image_no_kakunin_test.html">超概算：【対客】運用・保守イメージの確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_scope_henko_kanousei_to_eikyo_taisho_no_tokutei_kakunin_contents.html">超概算：【対客】スコープ変更可能性と影響対象の特定／確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_scope_henko_kanousei_to_eikyo_taisho_no_tokutei_kakunin_test.html">超概算：【対客】スコープ変更可能性と影響対象の特定／確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_gijutsuteki_jitsugensei_gaisan_kosuu_pl_irai_contents.html">正式見積：技術的実現性／概算工数のPLへの依頼</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_gijutsuteki_jitsugensei_gaisan_kosuu_pl_irai_test.html">正式見積：技術的実現性／概算工数のPLへの依頼_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_tosho_hikinou_taisho_risutoappu_contents.html">正式見積：当初非機能／対象のリストアップ</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_tosho_hikinou_taisho_risutoappu_test.html">正式見積：当初非機能／対象のリストアップ_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_zentei_joken_seiyaku_joken_risutoappu_contents.html">正式見積：前提条件・制約条件のリストアップ</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_zentei_joken_seiyaku_joken_risutoappu_test.html">正式見積：前提条件・制約条件のリストアップ_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_gaibu_renkei_kinou_setsuzoku_saki_zentei_joken_risutoappu_contents.html">正式見積：外部連携機能／接続先に対する前提条件のリストアップ</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_gaibu_renkei_kinou_setsuzoku_saki_zentei_joken_risutoappu_test.html">正式見積：外部連携機能／接続先に対する前提条件のリストアップ_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_yaranai_taisho_mo_zentei_joken_risutoappu_contents.html">正式見積：やらない対象も前提条件としてリストアップ</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_yaranai_taisho_mo_zentei_joken_risutoappu_test.html">正式見積：やらない対象も前提条件としてリストアップ_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_nouhin_taisho_seikabutsu_risutoappu_contents.html">正式見積：納品対象成果物のリストアップ</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_nouhin_taisho_seikabutsu_risutoappu_test.html">正式見積：納品対象成果物のリストアップ_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_sukopu_henkou_ji_tsuika_mitsumori_goi_contents.html">正式見積：スコープ変更時の追加見積等の合意</a><br />
-    <a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_sukopu_henkou_ji_tsuika_mitsumori_goi_test.html">正式見積：スコープ変更時の追加見積等の合意_確認テスト</a><br />
+<tr class="area-tougou-pm"><td></td><td>実行・監視・<br>コントロール</td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/jikko-kanshi-kontororu/teikiteki_na_kadai_koshin_kokyaku_tono_kadai_kyoyu_minaoshi_contents.html">定期的な課題更新／顧客との課題共有／見直し</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-17</td></tr>
 
-    <h2>ステークホルダー管理</h2>
-    <h3>立ち上げ</h3>
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_kessai_tantousha_ni_yosan_no_dashin_contents.html">超概算：【対客】決済担当者に予算の打診</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_kessai_tantousha_ni_yosan_no_dashin_test.html">超概算：【対客】決済担当者に予算の打診_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_tantousha_yosan_dashin_fuka_ji_no_kessaisha_kakunin_contents.html">超概算：【対客】担当者予算打診不可時の決済者確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_tantousha_yosan_dashin_fuka_ji_no_kessaisha_kakunin_test.html">超概算：【対客】担当者予算打診不可時の決済者確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_cho_gaisan_naiyo_no_dashin_contents.html">超概算：【対客】超概算内容の打診</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_cho_gaisan_naiyo_no_dashin_test.html">超概算：【対客】超概算内容の打診_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_kipason_tokutei_muke_ni_yakuwari_nomi_no_kari_taisei_zu_sakusei_contents.html">超概算：【対客】キーパーソン特定向けに役割のみの仮体制図作成</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_kipason_tokutei_muke_ni_yakuwari_nomi_no_kari_taisei_zu_sakusei_test.html">超概算：【対客】キーパーソン特定向けに役割のみの仮体制図作成_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_tantousha_ni_kari_taisei_zu_no_kipason_umeru_kakunin_contents.html">超概算：【対客】担当者に仮体制図のキーパーソンを埋める確認</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_tantousha_ni_kari_taisei_zu_no_kipason_umeru_kakunin_test.html">超概算：【対客】担当者に仮体制図のキーパーソンを埋める確認_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_naibu_kessaisha_jocho_no_tokutei_contents.html">正式見積：【内部】決済者／上長の特定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_naibu_kessaisha_jocho_no_tokutei_test.html">正式見積：【内部】決済者／上長の特定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_gaibu_renkei_saki_kyoryoku_benda_tanto_kanrisha_kettei_sha_no_tokutei_contents.html">正式見積：【外部連携先／協力ベンダー】担当管理者／決定者の特定</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_gaibu_renkei_saki_kyoryoku_benda_tanto_kanrisha_kettei_sha_no_tokutei_test.html">正式見積：【外部連携先／協力ベンダー】担当管理者／決定者の特定_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_taisei_zu_sakusei_contents.html">正式見積：体制図作成</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_taisei_zu_sakusei_test.html">正式見積：体制図作成_確認テスト</a><br />
-    <h3>計画</h3>
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/naibu_kessaisha_jocho_tono_hottorain_kakuritsu_rire_shon_kakuritsu_contents.html">【内部】決済者／上長とのホットライン確立／リレーション確立</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/naibu_kessaisha_jocho_tono_hottorain_kakuritsu_rire_shon_kakuritsu_test.html">【内部】決済者／上長とのホットライン確立／リレーション確立_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/naibu_kessaisha_jocho_pj_ondokan_shireru_kaku_kaigi_tai_rebyu_kai_shusseki_yosei_contents.html">【内部】決済者／上長にPJの温度感を知れる各会議体／レビュー会への出席要請</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/naibu_kessaisha_jocho_pj_ondokan_shireru_kaku_kaigi_tai_rebyu_kai_shusseki_yosei_test.html">【内部】決済者／上長にPJの温度感を知れる各会議体／レビュー会への出席要請_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/taikyaku_naibu_kessaisha_jocho_makikonda_kessaisha_tono_hottorain_kakuritsu_contents.html">【対客】内部決済者／上長を巻き込んだ決済者とのホットライン確立</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/taikyaku_naibu_kessaisha_jocho_makikonda_kessaisha_tono_hottorain_kakuritsu_test.html">【対客】内部決済者／上長を巻き込んだ決済者とのホットライン確立_確認テスト</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/gaibu_renkei_saki_kyoryoku_benda_naibu_kessaisha_jocho_makikonda_tanto_kanrisha_tono_hottorain_kakuritsu_contents.html">【外部連携先／協力ベンダー】内部決済者／上長を巻き込んだ担当管理者とのホットライン確立</a><br />
-    <a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/gaibu_renkei_saki_kyoryoku_benda_naibu_kessaisha_jocho_makikonda_tanto_kanrisha_tono_hottorain_kakuritsu_test.html">【外部連携先／協力ベンダー】内部決済者／上長を巻き込んだ担当管理者とのホットライン確立_確認テスト</a
-    ><br />
-  </body>
+<tr class="area-tougou-pm"><td></td><td>終結</td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/keiyaku_naiyo_no_closing_contents.html">契約内容（検収手続き→納品手続き→請求）のクロージング</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-17</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/keizoku_anken_no_kakunin_contents.html">継続案件の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-17</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/hoshu_kaishi_no_kakunin_keiyaku_contents.html">保守開始の確認／契約</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-12-10</td></tr>
+<tr class="area-tougou-pm"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/shuketsu/kimitsu_jouhou_no_haki_contents.html">機密情報の破棄</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-12-10</td></tr>
+
+<!-- ===== 統合／契約管理（PM・PL共有） ===== -->
+<tr class="area-tougou-pl"><td>統合／契約管理<br>（PM・PL共有）</td><td>計画</td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/naibu_pj_rule_sakutei_contents.html">【内部】PJルール策定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-25</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tosho_no_yoken_teigi_shien_hoshin_hoshiki_no_kakutei_contents.html">当初の要件定義支援方針／方式の確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-25</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_kihon_sekkei_houshin_houshiki_no_kakutei_contents.html">当初の基本設計方針／方式の確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_shousai_sekkei_jissou_tantai_test_houshin_houshiki_no_kakutei_contents.html">当初の詳細設計／実装／単体テスト方針／方式の確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_ketsugo_test_hoshin_hoshiki_no_kakutei_contents.html">当初の結合テスト方針／方式の確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_sogo_test_hoshin_hoshiki_no_kakutei_contents.html">当初の総合テスト方針／方式の確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/keikaku/tousho_no_release_hoshin_hoshiki_no_kakutei_contents.html">当初のリリース方針／方式の確定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+
+<tr class="area-tougou-pl"><td></td><td>実行・監視・<br>コントロール</td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/yoken_teigi_shien_hoshin_hoshiki_no_kanri_contents.html">要件定義支援方針／方式の管理</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/kihon_sekkei_hoshin_hoshiki_no_kanri_contents.html">基本設計方針／方式の管理</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/shosai_sekkei_jissou_tantai_test_hoshin_hoshiki_no_kanri_contents.html">詳細設計／実装／単体テスト方針／方式の管理</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/ketsugo_test_hoshin_hoshiki_no_kanri_contents.html">連結テスト方針／方式の管理</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/sogo_test_hoshin_hoshiki_no_kanri_contents.html">総合テスト方針／方式の管理</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/release_hoshin_hoshiki_no_kanri_contents.html">リリース方針／方式の管理</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-02-27</td></tr>
+<tr class="area-tougou-pl"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri-pm-pl/jikko_kanshi_control/pj_gote_chosei_bappon_kaizen_contents.html">PJ進行が後手に回ってもプレッシャーに負けず調整／抜本改善を行う</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-05-08</td></tr>
+
+<!-- ===== スコープ管理 ===== -->
+<tr class="area-scope"><td>スコープ管理</td><td>立ち上げ</td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/chogaisan-taikyaku_yokyu_yoken_teigi_yohi_kakunin_contents.html">超概算：【対客】要求定義／要件定義の要否の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_yarubeki_koto_in_scope_to_moscow_kakunin_contents.html">超概算：【対客】やるべきこと（In Scope）とMoSCoWの確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-05-08</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_yaranai_koto_out_of_scope_no_kakunin_contents.html">超概算：【対客】やらないこと（Out of Scope）の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-05-08</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_gamen_chohyo_csv_komoku_to_no_hendo_yoin_no_kibo_kakunin_contents.html">超概算：【対客】画面／帳票／CSV項目等の変動要因の規模確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-05-08</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/tougou-kanri-keiyaku-kanri/tachiage/cho_gaisan_taikyaku_gaibu_renkei_kino_setsuzokusaki_no_kakunin_contents.html">超概算：【対客】外部連携機能／接続先の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_setsuzoku_kiki_taisho_device_browser_to_no_kakunin_contents.html">超概算：【対客】接続機器（対象デバイス／ブラウザ等）の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_juyo_yosoku_to_hi_kino_no_kitaichi_kakunin_contents.html">超概算：【対客】需要予測と非機能の期待値確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_data_iko_shoki_data_sakusei_kurenjingu_yohi_no_kakunin_contents.html">超概算：【対客】データ移行／初期データ作成／クレンジング要否の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-16</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_sogo_test_shinario_test_no_jisshi_yohi_buntan_no_kakunin_contents.html">超概算：【対客】総合テスト（シナリオテスト）の実施要否／分担の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-22</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_kokyakugawa_ukeirete_test_no_jisshi_image_no_kakunin_contents.html">超概算：【対客】顧客側受入テストの実施イメージの確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-22</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_member_kyoiku_release_donyu_shien_no_yohi_no_kakunin_contents.html">超概算：【対客】メンバー教育／リリース・導入支援の要否の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-22</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_kitai_suru_seikabutsu_kenshu_joken_no_kakunin_contents.html">超概算：【対客】期待する成果物／検収条件の確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-22</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_unyo_hoshu_image_no_kakunin_contents.html">超概算：【対客】運用・保守イメージの確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-22</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/cho_gaisan_taikyaku_scope_henko_kanousei_to_eikyo_taisho_no_tokutei_kakunin_contents.html">超概算：【対客】スコープ変更可能性と影響対象の特定／確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-22</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_gijutsuteki_jitsugensei_gaisan_kosuu_pl_irai_contents.html">正式見積：技術的実現性／概算工数のPLへの依頼</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_tosho_hikinou_taisho_risutoappu_contents.html">正式見積：当初非機能／対象のリストアップ</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_zentei_joken_seiyaku_joken_risutoappu_contents.html">正式見積：前提条件・制約条件のリストアップ</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_gaibu_renkei_kinou_setsuzoku_saki_zentei_joken_risutoappu_contents.html">正式見積：外部連携機能／接続先に対する前提条件のリストアップ</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_yaranai_taisho_mo_zentei_joken_risutoappu_contents.html">正式見積：やらない対象も前提条件としてリストアップ</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_nouhin_taisho_seikabutsu_risutoappu_contents.html">正式見積：納品対象成果物のリストアップ</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+<tr class="area-scope"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/scope-kanri/tachiage/seishiki_mitsumori_sukopu_henkou_ji_tsuika_mitsumori_goi_contents.html">正式見積：スコープ変更時の追加見積等の合意</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-04</td></tr>
+
+<tr class="area-scope"><td></td><td>計画</td><td>【PJ計画作成】スコープ定義作成</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-scope"><td></td><td></td><td>納品物一覧の作成</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-scope"><td></td><td></td><td>PLへのWBS作成依頼</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-scope"><td></td><td>実行・監視・<br>コントロール</td><td>変更管理ルールの運用</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-scope"><td></td><td></td><td>仕様変更対象と当初要件／設計との突き合わせ</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-scope"><td></td><td></td><td>【対客】納品実施、納品物の契約書チェック、検収依頼</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-scope"><td></td><td>終結</td><td>予実チェック（当初計画との差分、スコープ変更／事由の確認など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-scope"><td></td><td></td><td>申し送りスコープの引継ぎ／フェーズ化</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-scope"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<!-- ===== スケジュール管理 ===== -->
+<tr class="area-schedule"><td>スケジュール管理</td><td>立ち上げ</td><td>超概算：概算スケジュール／マイルストーンの確認</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>正式見積：見積時マスタスケジュール案作成</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>正式見積：見積時WBS作成</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>正式見積：【外部連携先／協力ベンダー】マイルストーン調整</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-schedule"><td></td><td>計画</td><td>【PJ計画】マスタスケジュール作成</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>【外部連携先／協力ベンダー】マイルストーン確認</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>【対客】マイルストーン確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>バッファ無しガントチャート（CCPM）へのバッファ追加</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>進捗管理ルール／報告サイクル策定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>遅延時アラートルール策定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>スケジュール変更／見直しルール策定</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<tr class="area-schedule"><td></td><td>実行・監視・<br>コントロール</td><td>PLからの進捗の予実報告の妥当性／リカバリー判断</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>【内部／外部連携先／協力ベンダー】PJバッファ利用率監視</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>【内部／外部連携先／協力ベンダー】PJバッファ利用判断</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>【内部／外部連携先／協力ベンダー】PJバッファ利用行使</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>【対客】進捗報告／遅延対策／スケジュール変更確認のMTG実施</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-schedule"><td></td><td>計画外の<br>リカバリー</td><td>リリース延伸案作成（スケジュールの引き直しも）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>ファストトラッキング（スケジュール並行化）案作成</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-schedule"><td></td><td>終結</td><td>予実チェック（予実の確認、遅延対応の妥当性検証など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-schedule"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<!-- ===== コスト管理 ===== -->
+<tr class="area-cost"><td>コスト管理</td><td>立ち上げ</td><td>超概算：【対客】需要予測と非機能の投下規模／優先度の確認</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】工数見積</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】マネジメント費／バッファ見積</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】デザイン費見積</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】ドキュメント作成費見積</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】運用／インフラ費見積</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】外部連携機能／接続先のバッファ見積</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】支払い要請／納品サイクル調整</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】当初機能／対象の洗い出し、見積アルゴリズム3種での見積</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>正式見積：【対客】おおよその開発予算をフィードバック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-cost"><td></td><td>計画</td><td>コスト変更／見直しルール策定（外注費変動対応など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-cost"><td></td><td>実行・監視・<br>コントロール</td><td>コスト利用の予実確認（月単位）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-cost"><td></td><td>終結</td><td>予実チェック（予算超過、バッファ利用率、利益率、申し送り事項など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-cost"><td></td><td></td><td>コスト不足／利益率不足に対する報告／リカバリープラン提示</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<!-- ===== 品質管理 ===== -->
+<tr class="area-quality"><td>品質管理</td><td>立ち上げ</td><td>超概算：非機能品質のヒアリング</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>超概算：テスト範囲／対象のヒアリング</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>正式見積：機能品質の確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>正式見積：非機能品質の確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>正式見積：テスト範囲／対象の確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-quality"><td></td><td>計画</td><td>【PJ計画作成】品質要件定義</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【PJ計画作成】品質指標定義</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【PJ計画作成】品質保証活動（指標トラッキング頻度など）計画</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【PJ計画作成】品質管理活動（指標判定基準など）計画</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【PJ計画作成】品質基準（ISO／JIS／社内など）選定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>設計レビュー計画作成支援／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>総合テスト計画作成支援／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>顧客側受入テスト計画作成（or 作成支援）／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>リリース計画策定作成（or 作成支援）／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【対客】検収基準確認</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【外部連携先／協力ベンダー】検収基準策定／伝達</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-quality"><td></td><td>実行・監視・<br>コントロール</td><td>総合テスト（シナリオテスト）観点・テストケース作成支援／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>総合テスト（接続機器テスト）観点・テストケース作成支援／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>総合テスト（実装外ユーザ操作テスト）観点・テストケース作成支援／レビュー</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>障害管理導入支援</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>テスト自動化導入支援</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>顧客側受入テスト観点・テストケース作成支援</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>商用リリース時リハーサル／初回稼働確認計画策定 or 作成支援</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>【対客】納品物品質チェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>エンドユーザインタビュー実施支援</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-quality"><td></td><td>終結</td><td>予実チェック（予実の確認など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-quality"><td></td><td></td><td>品質設計／実施不足に対する報告／リカバリープラン提示</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<!-- ===== リスク管理 ===== -->
+<tr class="area-risk"><td>リスク管理</td><td>立ち上げ</td><td>正式見積：機能前提条件／制約条件の抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>正式見積：マネジメント費／バッファの抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>正式見積：デザイン費見積の抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>正式見積：ドキュメント作成費見積の抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>正式見積：運用／インフラ費見積の抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>正式見積：業務／技術課題の抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>正式見積：やらない対象リストの抜け漏れセルフチェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-risk"><td></td><td>実行・監視・<br>コントロール</td><td>リスク計画の定期チェック</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>リスク顕在化判定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-risk"><td></td><td>計画外の<br>リカバリー</td><td>想定外リスク検出</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-risk"><td></td><td>終結</td><td>予実チェック（リスク管理計画の遂行、リスク期待値の妥当性検証など）</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>リスク対策不足に対する報告／リカバリープラン提示</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-risk"><td></td><td></td><td>運用リスクの引継ぎ</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<!-- ===== 組織管理 ===== -->
+<tr class="area-org"><td>組織管理</td><td>立ち上げ</td><td>正式見積：体制確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-org"><td></td><td>計画</td><td>【PJ計画】体制図作成</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-org"><td></td><td></td><td>月毎の人単位の工数計画（山積み）作成</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-org"><td></td><td>実行・監視・<br>コントロール</td><td>PLからの稼働の予実報告の妥当性／リカバリー判断</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-org"><td></td><td></td><td>稼働の予実確認</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-org"><td></td><td>終結</td><td>予実チェック（体制／メンバーレベル／採用／山積み／稼働率の妥当性検証など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-org"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-org"><td></td><td></td><td>継続案件時のメンバー交代に関する引継ぎ</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<!-- ===== 調達管理 ===== -->
+<tr class="area-procure"><td>調達管理<br>（外注／物品）</td><td>立ち上げ</td><td>超概算：調達検討</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>正式見積：調達検討</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>正式見積：調達元（外注先）検討【複数】</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>正式見積：調達時期検討</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>正式見積：概算見積依頼【複数】</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-procure"><td></td><td>計画</td><td>調達元（外注先）確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>NDA作成・締結（承認者／法務への承認依頼含む）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>調達時期確定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>外注要員面談／スキル判定、物品試用／有用性判定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>正式見積依頼</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>見積金額確定</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>基本契約作成・締結（承認者／法務への承認依頼含む）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>個別契約作成・締結（承認者／法務への承認依頼含む）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-procure"><td></td><td>実行・監視・<br>コントロール</td><td>調達元（外注先）の課題整理</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>現用メンバー内でのアサイン入れ替え</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>クラッシング（増員）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-procure"><td></td><td>計画外の<br>リカバリー</td><td>調達実施</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>稼働の予実確認</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>PLからの稼働の予実報告の妥当性／リカバリー判断</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<tr class="area-procure"><td></td><td>終結</td><td>調達元（外注先）マスタの更新／評価改定</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>調達元（外注先）への評価の共有</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>予実チェック（調達元／契約内容／見積金額の妥当性検証など）</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>振り返り（課題の原因分析、是正策）</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-procure"><td></td><td></td><td>継続案件時（契約未決段階）の調達打診</td><td><span class="badge-none">— 未定</span></td><td class="date">—</td></tr>
+
+<!-- ===== コミュニケーション管理 ===== -->
+<tr class="area-comm"><td>コミュニケーション管理</td><td>立ち上げ</td><td>PJ予算／期日とリソースのメンバーへの説明</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<tr class="area-comm"><td></td><td>計画</td><td>【対客】会議体／頻度策定</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【対客】コミュニケーションツール選定</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【対客】情報共有手段確定</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+
+<tr class="area-comm"><td></td><td>実行・監視・<br>コントロール</td><td>【外部連携先／協力ベンダー】情報共有手段確定</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【内部】情報共有手段確定</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【対客】会議体実施</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【外部連携先／協力ベンダー】会議体実施</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【内部】会議体実施</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【内部】会議体／頻度見直し</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【対客】会議体／頻度見直し</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【外部連携先／協力ベンダー】会議体／頻度見直し</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【内部】コミュニケーションツール見直し</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【対客】コミュニケーションツール見直し</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【外部連携先／協力ベンダー】コミュニケーションツール見直し</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【内部】情報共有手段見直し</td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【対客】情報共有手段見直し</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+<tr class="area-comm"><td></td><td></td><td>【外部連携先／協力ベンダー】情報共有手段見直し</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<tr class="area-comm"><td></td><td>終結</td><td>ツールもしくはツール利用者の削除／変更</td><td><span class="badge-plan">📝 作成予定</span></td><td class="date">—</td></tr>
+
+<!-- ===== ステークホルダー管理 ===== -->
+<tr class="area-stake"><td>ステークホルダー管理</td><td>立ち上げ</td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_kessai_tantousha_ni_yosan_no_dashin_contents.html">超概算：【対客】予算の打診</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-07-28</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_cho_gaisan_naiyo_no_dashin_contents.html">超概算：【対客】超概算内容の打診</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-03</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_tantousha_yosan_dashin_fuka_ji_no_kessaisha_kakunin_contents.html">超概算：【対客】担当者予算打診不可時の決済者確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-08-03</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_kipason_tokutei_muke_ni_yakuwari_nomi_no_kari_taisei_zu_sakusei_contents.html">超概算：【対客】キーパーソン特定向けに役割のみの仮体制図作成</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/cho_gaisan_taikyaku_tantousha_ni_kari_taisei_zu_no_kipason_umeru_kakunin_contents.html">超概算：【対客】担当者に仮体制図のキーパーソンを埋める確認</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_naibu_kessaisha_jocho_no_tokutei_contents.html">正式見積：【内部】決済者／上長の特定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_gaibu_renkei_saki_kyoryoku_benda_tanto_kanrisha_kettei_sha_no_tokutei_contents.html">正式見積：【外部連携先／協力ベンダー】担当管理者／決定者の特定</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/tachiage/seishiki_mitsumori_taisei_zu_sakusei_contents.html">正式見積：体制図作成</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+
+<tr class="area-stake"><td></td><td>計画</td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/naibu_kessaisha_jocho_tono_hottorain_kakuritsu_rire_shon_kakuritsu_contents.html">【内部】決済者／上長とのホットライン確立／リレーション確立</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/naibu_kessaisha_jocho_pj_ondokan_shireru_kaku_kaigi_tai_rebyu_kai_shusseki_yosei_contents.html">【内部】決済者／上長にPJの温度感を知れる各会議体／レビュー会への出席要請</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/taikyaku_naibu_kessaisha_jocho_makikonda_kessaisha_tono_hottorain_kakuritsu_contents.html">【対客】内部決済者／上長を巻き込んだ決済者とのホットライン確立</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+<tr class="area-stake"><td></td><td></td><td><a href="https://mito-work.github.io/learning-pm/stakeholder-kanri/keikaku/gaibu_renkei_saki_kyoryoku_benda_naibu_kessaisha_jocho_makikonda_tanto_kanrisha_tono_hottorain_kakuritsu_contents.html">【外部連携先／協力ベンダー】内部決済者／上長を巻き込んだ担当管理者とのホットライン確立</a></td><td><span class="badge-done">✅ 作成済み</span></td><td class="date">2026-06-26</td></tr>
+
+</tbody>
+</table>
+</body>
 </html>
